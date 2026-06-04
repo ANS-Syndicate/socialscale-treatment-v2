@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SocialScale — The Race · Treatment</title>
+<style>
+  :root {
+    --ink:        #0a0a0a;
+    --ink-2:      #2a2a2a;
+    --ink-soft:   #555;
+    --ink-faint:  #888;
+    --ink-mute:   #b5b1a8;
+    --line:       #e3dfd6;
+    --line-soft:  #ede9df;
+    --paper-bg:   #f4f1ea;
+    --paper:      #ffffff;
+    --warm:       #f7f2e6;
+    --warm-line:  #b8956a;
+    --accent:     #0a0a0a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--paper-bg);
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .doc {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 96px 88px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  /* ═════════════════════════════════════════
+     COVER
+  ═════════════════════════════════════════ */
+  .cover {
+    padding-bottom: 64px;
+    margin-bottom: 96px;
+    border-bottom: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cover .eyebrow {
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .cover h1 {
+    font-size: 96px;
+    line-height: 0.95;
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -3px;
+    color: var(--ink);
+  }
+  .cover h1 .ampersand {
+    font-weight: 300;
+    font-style: italic;
+    letter-spacing: -2px;
+  }
+  .cover .subtitle {
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+    font-weight: 400;
+    line-height: 1.5;
+    max-width: 640px;
+  }
+  .cover .meta {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .cover .meta .item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .cover .meta .label {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .cover .meta .value {
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ═════════════════════════════════════════
+     SECTION
+  ═════════════════════════════════════════ */
+  .section {
+    margin-bottom: 120px;
+  }
+  .section-header {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    align-items: baseline;
+    margin-bottom: 56px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .section-header .num {
+    font-size: 80px;
+    line-height: 0.9;
+    font-weight: 200;
+    letter-spacing: -3px;
+    color: var(--ink);
+  }
+  .section-header .title-block .eyebrow {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .section-header .title-block h2 {
+    font-size: 36px;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.05;
+  }
+
+  h3, h4 {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  h4 {
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 32px 0 12px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0 0 16px;
+  }
+  strong { font-weight: 600; }
+
+  /* ═════════════════════════════════════════
+     LOGLINE BLOCK
+  ═════════════════════════════════════════ */
+  .logline {
+    font-size: 22px;
+    line-height: 1.45;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 40px;
+    max-width: 800px;
+    letter-spacing: -0.3px;
+  }
+  .logline em {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 12px 32px;
+    margin: 32px 0;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .info-grid dt {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--ink-faint);
+    font-weight: 600;
+    padding-top: 4px;
+  }
+  .info-grid dd {
+    margin: 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+
+  /* ═════════════════════════════════════════
+     CAST
+  ═════════════════════════════════════════ */
+  .cast {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  .character {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .setcard {
+    aspect-ratio: 2.36 / 1;
+    background: var(--line-soft);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .setcard::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    font-size: 12px;
+    text-align: center;
+    padding: 16px;
+    font-style: italic;
+    z-index: 0;
+    letter-spacing: 0.5px;
+  }
+  .setcard img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+  .character .who {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .character .name-block .name {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.4px;
+    margin: 0 0 6px;
+  }
+  .character .name-block .role {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .character .description {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .character .description p { margin: 0 0 10px; }
+  .character .description p:last-child { margin-bottom: 0; }
+
+  /* ═════════════════════════════════════════
+     NOTE / TBD
+  ═════════════════════════════════════════ */
+  .note {
+    background: var(--warm);
+    border-left: 2px solid var(--warm-line);
+    padding: 14px 20px;
+    margin: 16px 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .note .tag {
+    color: var(--warm-line);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    margin-right: 10px;
+  }
+
+  /* ═════════════════════════════════════════
+     TREATMENT NOTES
+  ═════════════════════════════════════════ */
+  .convention {
+    margin-bottom: 40px;
+  }
+  .convention h4 {
+    margin-top: 0;
+  }
+  .convention p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  .convention code {
+    background: var(--line-soft);
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: var(--ink);
+  }
+  .convention ul {
+    padding-left: 20px;
+    margin: 12px 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .convention ul li { margin-bottom: 4px; }
+
+  /* ═════════════════════════════════════════
+     SEQUENCES
+  ═════════════════════════════════════════ */
+  .sequence {
+    margin-bottom: 120px;
+    padding-top: 40px;
+    border-top: 2px solid var(--ink);
+  }
+  .sequence:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+  .seq-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin-bottom: 32px;
+  }
+  .seq-header .eyebrow {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2.4px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .seq-header h3 {
+    font-size: 48px;
+    margin: 4px 0 0;
+    font-weight: 700;
+    letter-spacing: -1.2px;
+    line-height: 1;
+  }
+  .seq-header .sub {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 12px;
+    max-width: 700px;
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  .seq-meta {
+    margin: 32px 0 40px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px 32px;
+  }
+  .seq-meta dt {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    color: var(--ink-faint);
+    font-weight: 600;
+    padding-top: 4px;
+  }
+  .seq-meta dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+
+  /* ═════════════════════════════════════════
+     FRAMES
+  ═════════════════════════════════════════ */
+  .frames {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 40px 0;
+  }
+  .frames.single {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .frame {
+    aspect-ratio: 16 / 9;
+    background: var(--line-soft);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .frame::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-mute);
+    font-size: 12px;
+    text-align: center;
+    padding: 16px;
+    font-style: italic;
+    z-index: 0;
+    letter-spacing: 0.3px;
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    display: block;
+  }
+  .frame-caption {
+    margin-top: 6px;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+  .frame-with-caption {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ═════════════════════════════════════════
+     SCRIPT / SCREENPLAY
+  ═════════════════════════════════════════ */
+  .script {
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--ink);
+    margin: 32px 0;
+  }
+  .script .action {
+    margin: 0 0 20px;
+    color: var(--ink);
+  }
+  .script .action em {
+    color: var(--ink-soft);
+  }
+
+  .cue {
+    margin: 28px 0;
+    padding-left: 96px;
+    position: relative;
+  }
+  .cue .char {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11.5px;
+    letter-spacing: 1.6px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .cue .paren {
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 12.5px;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .cue .line {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .cue.internal {
+    padding-left: 96px;
+    border-left: 2px solid var(--ink);
+    margin-left: 0;
+  }
+  .cue.internal .char {
+    color: var(--ink-faint);
+  }
+  .cue.internal .line {
+    font-style: italic;
+    color: var(--ink-2);
+  }
+
+  .script-divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 40px 0;
+  }
+
+  .script-subhead {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin: 48px 0 16px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .tagline {
+    margin: 32px 0;
+    padding: 32px;
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+  }
+  .tagline .label {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-mute);
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .tagline .text {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+
+  /* ═════════════════════════════════════════
+     OPEN POINTS TABLE
+  ═════════════════════════════════════════ */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 24px 0;
+    font-size: 14px;
+  }
+  thead tr {
+    border-bottom: 2px solid var(--ink);
+  }
+  thead th {
+    text-align: left;
+    padding: 12px 16px 14px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-weight: 600;
+    color: var(--ink-faint);
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  tbody td {
+    padding: 18px 16px;
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  tbody td.num {
+    width: 50px;
+    color: var(--ink-mute);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  tbody td.point {
+    color: var(--ink-2);
+    font-size: 14.5px;
+  }
+  tbody td.owner {
+    width: 200px;
+    text-align: right;
+    text-transform: uppercase;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  /* ═════════════════════════════════════════
+     FOOTER
+  ═════════════════════════════════════════ */
+  .colophon {
+    margin-top: 120px;
+    padding-top: 32px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 600;
+  }
+
+  /* ═════════════════════════════════════════
+     PRINT
+  ═════════════════════════════════════════ */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  @media print {
+    body { background: white; }
+    .doc { box-shadow: none; padding: 18mm 14mm; max-width: 100%; border: none; }
+    .section-header, .seq-header h3 { page-break-after: avoid; }
+    .sequence, .character { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    h2 { page-break-before: auto; }
+  }
+
+  @media (max-width: 768px) {
+    .doc { padding: 48px 24px; }
+    .cover h1 { font-size: 56px; }
+    .section-header { grid-template-columns: 1fr; gap: 12px; }
+    .section-header .num { font-size: 48px; }
+    .seq-header h3 { font-size: 32px; }
+    .seq-meta, .info-grid { grid-template-columns: 1fr; gap: 4px 0; }
+    .seq-meta dt, .info-grid dt { padding-top: 12px; }
+    .frames { grid-template-columns: 1fr; }
+    .character .who { grid-template-columns: 1fr; gap: 12px; }
+    .cue, .cue.internal { padding-left: 24px; }
+    .cover .meta { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ═════════════════════════════════════════
+     V2 BADGES & CHANGELOG
+  ═════════════════════════════════════════ */
+  .v2-badge {
+    display: inline-block;
+    background: var(--warm-line);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-left: 12px;
+    line-height: 1.4;
+  }
+  .seq-header h3 .v2-badge { font-size: 11px; margin-left: 14px; vertical-align: 8px; }
+
+  .changelog {
+    background: var(--warm);
+    border-left: 3px solid var(--warm-line);
+    padding: 26px 30px;
+    margin: 0 0 80px;
+  }
+  .changelog .eyebrow {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: var(--warm-line);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .changelog h3 {
+    font-size: 22px;
+    margin: 0 0 16px;
+    letter-spacing: -0.3px;
+    font-weight: 700;
+  }
+  .changelog ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .changelog li {
+    margin-bottom: 8px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .changelog li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .changelog li:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <!-- ════════════════════════════════════════════════════════════
+       COVER
+  ════════════════════════════════════════════════════════════ -->
+  <div class="cover">
+    <div class="eyebrow">SocialScale × ANS Syndicate · Hero Film Treatment</div>
+    <h1>The Race<span class="ampersand">.</span></h1>
+    <p class="subtitle">A Brand Operator runs an absurd race against the chaos of social commerce — until the system she needs finally catches her.</p>
+    <div class="meta">
+      <div class="item">
+        <span class="label">Format</span>
+        <span class="value">Hero Film · 16:9</span>
+      </div>
+      <div class="item">
+        <span class="label">Length</span>
+        <span class="value">approx. 1:30</span>
+      </div>
+      <div class="item">
+        <span class="label">Language</span>
+        <span class="value">English</span>
+      </div>
+      <div class="item">
+        <span class="label">Version</span>
+        <span class="value">V2 · Refined treatment</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CHANGELOG · what's new in V2
+  ════════════════════════════════════════════════════════════ -->
+  <div class="changelog">
+    <div class="eyebrow">Version 2 — what's changed since V1</div>
+    <h3>Where we have moved the film</h3>
+    <ul>
+      <li><strong>Voice-Over refresh.</strong> Maya's narration is now a single reflective Insider voice that leads into each sequence and out of it. The film's anchor — <em>"social commerce is pure chaos"</em> — is named explicitly in the opening line and carried atmospherically through every beat that follows.</li>
+      <li><strong>Set 2 — Tour de France.</strong> The peloton is gone. Maya now cycles alone up a mountain road. The visual reads cleaner; the Mercedes-with-Alicia moment lands harder without the surrounding pack.</li>
+      <li><strong>Set 3 — from Spartan Mud to The Trail.</strong> The mud-crawl was replaced by a mountain trail with light hiking-and-climbing equipment. AI-easier to produce, narratively closer to a "serious-hiker" register. Three creators now pop in individually from the side, each visibly inside their own genre (Beauty taking selfies, Fitness mid-curl, Fashion on the phone).</li>
+      <li><strong>Set 4 — opening VO added.</strong> A new line of Maya's narration enters Set 4 before Daniel's questions begin. The mid-scene <em>"Seriously?"</em> break-beat is preserved.</li>
+      <li><strong>Open notes for the team.</strong> A few Set-3 visual details are still in motion — the trail isn't quite mountainous enough yet, and Maya's prop set (rucksack, climbing gear, exact outfit) needs another pass with Nino.</li>
+      <li><strong>Frames updated — production stills.</strong> The storyboard frames in Sequences 01, 02, 04 and the first beat of Sequence 05 are now real stills from the V1 edit (replacing the earlier NanoBanana sketches). Sequence 03 has been on production stills since the Trail rewrite. Sequence 05's white-space beat (5.2) remains a NanoBanana mock-up until the motion graphics pass.</li>
+      <li><strong>Script Annex appended.</strong> A clean, compact read-through of every voice-over and dialogue beat — without action description — is included at the very end of this document for Nino's reference during VO and edit work.</li>
+    </ul>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       01 · CONCEPT
+  ════════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="num">01</div>
+      <div class="title-block">
+        <div class="eyebrow">The Idea</div>
+        <h2>Concept</h2>
+      </div>
+    </div>
+
+    <p class="logline"><em>Maya, a Brand Operator at a fast-growing DTC brand, runs an impossible race across four absurd sporting worlds — wrong outfit, wrong place, wrong moment — confronted by every kind of stakeholder in her professional life. At her lowest point, the system that connects everything finally arrives. The chaos resolves into one calm white space.</em></p>
+
+    <h4>The Bigger Picture</h4>
+    <p>Social commerce is confusing and fragmented. SocialScale is the system that visibly resolves that fragmentation over the course of the film — not as another tool, but as the connective infrastructure that brings order to the chaos.</p>
+
+    <h4>Tone</h4>
+    <p>Cinematic and premium-athletic, with an absurd twist. Maya's composed, dry interior voice against the chaos around her creates the humour. Irony and self-awareness are welcomed — slapstick is not. The audience should recognise themselves in funny situations, never feel laughed at.</p>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       02 · CAST
+  ════════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="num">02</div>
+      <div class="title-block">
+        <div class="eyebrow">Who's in the film</div>
+        <h2>Cast</h2>
+      </div>
+    </div>
+
+    <div class="cast">
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · Maya">
+          <img src="assets/setcards/maya.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">Maya</div>
+            <div class="role">Brand Operator · Lead</div>
+          </div>
+          <div class="description">
+            <p>Our protagonist and the primary ICP of the film. Maya runs social commerce at a fast-growing DTC brand. We experience the entire story through her eyes — she is the character the audience is meant to identify with.</p>
+            <div class="note"><span class="tag">TBD</span> Wardrobe direction: cream knit oversized sweater, mid-wash high-rise jeans, white sneakers — with a soft fabric laptop sleeve and an oat-milk latte in the opening. Deliberately "office-casual" rather than corporate, but visibly wrong for any of the sporting environments. Final wardrobe call still open with team.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · Alicia">
+          <img src="assets/setcards/alicia.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">Alicia</div>
+            <div class="role">CEO · Executive Buyer</div>
+          </div>
+          <div class="description">
+            <p>Represents the C-level executive buyer. In the film she is the source of pain in the Tour de France sequence — the pressure from above. The board wants performance numbers and ROI; Maya can't deliver them cleanly because the system doesn't deliver them cleanly. Tone: calm, executive, not unfriendly. The pressure lives in the precision of her question.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · Daniel">
+          <img src="assets/setcards/daniel.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">Daniel</div>
+            <div class="role">Co-Worker · Agency Hybrid</div>
+          </div>
+          <div class="description">
+            <p>Represents both the internal co-worker pain and the agency-service pain — the two worlds overlap because the underlying problem is the same. Source of pain in the Slip Wall sequence: file chaos, manual approvals, constant questions because nothing lives in one place. Tone: friendly, almost apologetic. He doesn't want to disturb her, but he has to ask.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · Beauty Creator">
+          <img src="assets/setcards/beauty.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">Beauty Creator</div>
+            <div class="role">Creator-Side · Beauty Genre</div>
+          </div>
+          <div class="description">
+            <p>One of three creators who appear in the Trail sequence — caught mid-selfie at the edge of the path. Embodies the sweet, friendly, mainstream-pretty Beauty influencer archetype. Not a villain — she behaves the way Beauty creators behave: enthusiastically, casually, with no awareness of the chaos around her.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · Fashion Creator">
+          <img src="assets/setcards/fashion.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">Fashion Creator</div>
+            <div class="role">Creator-Side · Fashion Genre</div>
+          </div>
+          <div class="description">
+            <p>One of the three creators in the Trail sequence — appears phone in hand, scrolling, barely looking up. Embodies the cool, slightly detached Fashion influencer archetype — Parisian energy, friendly but absent. Not a villain — that's just how she operates.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · Fitness Creator">
+          <img src="assets/setcards/fitness.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">Fitness Creator</div>
+            <div class="role">Creator-Side · Fitness Genre</div>
+          </div>
+          <div class="description">
+            <p>One of the three creators in the Trail sequence — encountered mid-workout, hammer-curling weights at the edge of the path. Embodies the direct, transactional Fitness influencer archetype — straight to business, no small talk. His pain contribution: the universal "where's my payment?" question. <em>Look open to a re-cast if needed — call with Nino.</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="character">
+        <div class="setcard" data-placeholder="Setcard · SocialScale Character">
+          <img src="assets/setcards/socialscale.jpg" alt="" onerror="this.style.display='none'">
+        </div>
+        <div class="who">
+          <div class="name-block">
+            <div class="name">SocialScale Character</div>
+            <div class="role">Mentor · Brand Embodiment</div>
+          </div>
+          <div class="description">
+            <p>Embodies the SocialScale brand as a human being. Never appears as a salesman — only as a quiet, competent mentor who pulls Maya out of the chaos. His role: the rescue moment at the end of the Slip Wall sequence, and the guide through the resolved SocialScale world in the final act.</p>
+            <div class="note"><span class="tag">TBD</span> Casting direction: mixed-race, calm presence, beige knit crewneck. The cast was chosen so the character is never read as arrogant or negative — he must feel brand-safe and inclusive, enable broad identification, intimidate no one. The choice also balances gender and race across the film. Final approval pending with Fabian.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       03 · TREATMENT NOTES
+  ════════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="num">03</div>
+      <div class="title-block">
+        <div class="eyebrow">Conventions · How the film works</div>
+        <h2>Treatment Notes</h2>
+      </div>
+    </div>
+
+    <div class="convention">
+      <h4>Voice-Over</h4>
+      <p>Maya carries an interior voice across the entire film. We hear her real thoughts while she performs the composed exterior. The script marks each line clearly:</p>
+      <ul>
+        <li><code>MAYA:</code> — spoken aloud, others can hear her.</li>
+        <li><code>MAYA (Internal Thought):</code> — interior monologue, only the audience hears it.</li>
+      </ul>
+      <p>All other characters (Alicia, Daniel, the Creators, the SocialScale Character) only ever speak aloud.</p>
+    </div>
+
+    <div class="convention">
+      <h4>Transitions Between Sequences</h4>
+      <p>The principle is fast, cinematic, no explanation beats. Patterns we can mix in the edit:</p>
+      <ul>
+        <li>Hard cut on a physical action (e.g. Maya throwing herself into the mud to open Sequence 03).</li>
+        <li>Match-cut on Maya's face — same expression, new world.</li>
+        <li>Optional 1–2-shot sport-bridges (hurdles, long jump, swimming) between sequences to amplify the "vast race" feeling.</li>
+      </ul>
+      <p>The only soft transition in the film: Sequence 04 to 05 — colour drains, the white floods in from the edges of the frame.</p>
+      <div class="note"><span class="tag">Open</span> Whether to use sport-bridges at all or rely exclusively on hard cuts — team decision.</div>
+    </div>
+
+    <div class="convention">
+      <h4>Maya's Wardrobe Progression</h4>
+      <p>Same office-casual outfit family throughout, but progressively worked-on. Items (laptop sleeve, latte) may disappear between sequences without any logic explanation. From Sequence 03 onward, a serious-looking trekking rucksack with visible climbing props joins her silhouette. Dust, sweat and trail-grit carry forward from sequence to sequence (drying or accumulating where appropriate). She is only clean again in the final white space — implicitly, no resolution shown.</p>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       04 · SEQUENCES
+  ════════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="num">04</div>
+      <div class="title-block">
+        <div class="eyebrow">The Film, beat by beat</div>
+        <h2>Sequences</h2>
+      </div>
+    </div>
+
+    <!-- ═════ SEQUENCE 01 ═════ -->
+    <div class="sequence">
+      <div class="seq-header">
+        <div class="eyebrow">Sequence 01 · The Opening</div>
+        <h3>The Track<span class="v2-badge">V2 · VO refresh</span></h3>
+        <p class="sub">An empty stadium at dawn. Maya runs in the wrong clothes — and tells us, in one sentence, what film we're actually in.</p>
+      </div>
+
+      <dl class="seq-meta">
+        <dt>Mood</dt>
+        <dd>Empty outdoor stadium, early morning, sharp clean daylight. Premium athletic-cinema aesthetic — the visual register of a Lululemon, Hoka or On Running brand film, with an absurd twist hidden inside.</dd>
+        <dt>Intention</dt>
+        <dd>Establishing hook. Maya's narration plants the anchor in the first breath — social commerce is the way everyone sells now, but on the ground it's still pure chaos. The voice declares the truth before a single race-beat lands. By the time the camera pulls back to reveal office-casual woman on a tartan track, the audience already knows exactly what film they are in.</dd>
+      </dl>
+
+      <div class="frames">
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 1.1 · Close-Up Maya (opening)">
+            <img src="assets/frames/set1_1.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">1.1 · Close-Up · Opening</div>
+        </div>
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 1.2 · Wide Side · Marathon Reveal">
+            <img src="assets/frames/set1_2.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">1.2 · Wide Side · Reveal</div>
+        </div>
+      </div>
+
+      <div class="script">
+        <p class="action">We open extremely tight on Maya's face. She is running straight toward camera — sweat at her temple, breath steady, eyes forward. We don't yet know where we are. The camera runs ahead of her, retreating smoothly. Piece by piece, the frame gives more away: her arms enter the shot, then the laptop sleeve tucked under her arm, then the oat-milk latte gripped in her other hand. The absurdity is only half revealed — we don't yet see her in full.</p>
+
+        <div class="cue">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(V.O.)</span></span>
+          <span class="paren">reflective, dry, addressed to the viewer</span>
+          <span class="line">"They say social commerce is how everyone sells now,<br>but in reality it's just pure chaos."</span>
+        </div>
+
+        <p class="action">Cut at the latest when the camera reaches chest height.</p>
+
+        <p class="action">Hard cut. Silence falls. Locked-off camera, ninety degrees to the running lanes — we look across the track from the side. The frame is empty. Then Maya enters from the left — and we see her fully for the first time, in profile: office-casual against a tartan athletics track, sleeve under one arm, latte in hand. The full absurdity, in a single image.</p>
+
+        <p class="action">When Maya reaches roughly the centre of the frame, a tight group of four to five professional marathon runners in full athletic kit enters from the left and overtakes her smoothly. None of them looks at her. She holds her pace. She doesn't look either. Hold the frame for a beat after they pass — the absurdity needs space to land.</p>
+      </div>
+    </div>
+
+    <!-- ═════ SEQUENCE 02 ═════ -->
+    <div class="sequence">
+      <div class="seq-header">
+        <div class="eyebrow">Sequence 02 · The C-Level</div>
+        <h3>Tour de France<span class="v2-badge">V2 · Peloton out · VOs new</span></h3>
+        <p class="sub">Maya cycles alone up a mountain road. Beside her, in a black sedan, the boardroom catches up.</p>
+      </div>
+
+      <dl class="seq-meta">
+        <dt>Mood</dt>
+        <dd>Open mountain road, wide landscape, hard mid-morning daylight. Maya alone on a road bike, climbing a long open ascent — still in her office-casual from Sequence 01. The absurdity grows in the empty space around her: no peloton, no other riders, just one woman in the wrong clothes on the wrong gear, working harder than she should have to.</dd>
+        <dt>Intention</dt>
+        <dd>The C-level pain becomes visible. Alicia represents the pressure from above — the board wants performance, a clear return. Maya has no clean answers because the system doesn't provide them. From the executive side: no decision basis. From the operator side: constant manual reconstruction. Both suffer the same fragmented system.</dd>
+      </dl>
+
+      <div class="frames">
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 2.1 · Bike on the pass, sedan alongside">
+            <img src="assets/frames/set2_1.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">2.1 · The Pass · Wide</div>
+        </div>
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 2.2 · Sedan with Alicia, Maya soft-focus">
+            <img src="assets/frames/set2_2.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">2.2 · Alicia in the Sedan</div>
+        </div>
+      </div>
+
+      <div class="script">
+        <p class="action">We cut from the empty stadium to an open mountain road. Maya is alone on a road bike, pedalling steadily up a long ascent. No peloton around her. The latte and laptop sleeve are gone. Her cheeks are flushed. Her hair is more tousled than before. The road ahead curves out of sight.</p>
+
+        <div class="cue">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(V.O.)</span></span>
+          <span class="paren">reflective, dry, addressed to the viewer</span>
+          <span class="line">"Posts go out. Money comes in.<br>Connecting the two is its own full-time job."</span>
+        </div>
+
+        <p class="action">A black luxury sedan glides smoothly into the parallel lane beside her. The rear window slides down. Alicia is in the back seat, phone to her ear — she lowers it briefly and turns her head toward Maya.</p>
+
+        <div class="cue">
+          <span class="char">Alicia</span>
+          <span class="paren">calm, executive, not unkind</span>
+          <span class="line">"Hey Maya — the board wants Q3 performance. What's the return looking like?"</span>
+        </div>
+
+        <p class="action">Maya keeps her eyes forward, composes herself, answers warmly.</p>
+
+        <div class="cue">
+          <span class="char">Maya</span>
+          <span class="paren">outwardly composed, professional</span>
+          <span class="line">"Of course — let me put the numbers together."</span>
+        </div>
+
+        <p class="action">The sedan accelerates and pulls ahead. The window slides up. Maya turns her head forward again. A single, internal beat lands.</p>
+
+        <div class="cue internal">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(V.O., internal)</span></span>
+          <span class="paren">quiet, honest, to herself</span>
+          <span class="line">"There are no numbers."</span>
+        </div>
+
+        <p class="action">Her face holds the truth of that line as we cut.</p>
+
+        <div class="note"><span class="tag">Open</span> Transition into Sequence 03 — match-cut on Maya's expression, or a quick sport-bridge into the trail?</div>
+      </div>
+    </div>
+
+    <!-- ═════ SEQUENCE 03 ═════ -->
+    <div class="sequence">
+      <div class="seq-header">
+        <div class="eyebrow">Sequence 03 · The Creators</div>
+        <h3>The Trail<span class="v2-badge">V2 · Spartan Mud replaced</span></h3>
+        <p class="sub">Maya hikes up a mountain trail in office-casual with a serious-looking pack. Three creators appear one by one from the side. The chaos isn't physical anymore — it's the constant interruption of having to manage everyone manually.</p>
+      </div>
+
+      <dl class="seq-meta">
+        <dt>Mood</dt>
+        <dd>Outdoor mountain setting. A trail with real ascent — somewhere between a steep hiking path and a light scramble. Rough natural terrain, rocks at the edges, weathered ground underfoot. The look of a high-end outdoor documentary — serious-hiker register, never tourist-ramble. Maya is sweating, tired, fighting the gradient — she has the previous two sequences in her legs already.</dd>
+        <dt>Intention</dt>
+        <dd>The creator pain surfaces. Three creators arrive one by one from the side of the trail — Beauty, Fitness, Fashion — each visibly inside their own genre. They aren't villains, they behave the way creators behave. But every single touchpoint is manual and unmanaged. The sheer volume of unstructured demands is the point — Maya has to serve each one without a system, while she's already exhausted from the climb.</dd>
+        <dt>Maya look</dt>
+        <dd>Office-casual base layer (consistent with Sequences 01–02), plus a large trekking rucksack and visible climbing props on the pack — carabiners, maybe a coiled rope or a few hooks. She reads as a serious hiker forced into the wrong outfit, not as a casual wanderer and not as a fully kitted climber. The serious-pack reads sportier than her clothes deserve, which is exactly the joke.</dd>
+      </dl>
+
+      <div class="frames">
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 3.1 · Creator interaction on the trail">
+            <img src="assets/frames/set3_1.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">3.1 · Trail · Creator beat</div>
+        </div>
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 3.2 · Maya silhouette continuing the climb">
+            <img src="assets/frames/set3_2.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">3.2 · Trail · Continuing</div>
+        </div>
+      </div>
+
+      <div class="script">
+        <p class="action">We cut to Maya on a steep mountain trail. She is moving at a determined pace — not running, but visibly working hard. Sweat at her temple, breath audible, large trekking rucksack on her back with carabiners and climbing props clipped to it. Office-casual underneath, dust on her sleeves, hair pulled back loose. She has the previous two sequences in her body — this is not where she started fresh.</p>
+
+        <div class="cue">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(V.O.)</span></span>
+          <span class="paren">reflective, slightly weary</span>
+          <span class="line">"And don't even get me started on managing all creators manually."</span>
+        </div>
+
+        <p class="action">The first creator pops in from the side of the trail. She is mid-selfie — phone held up, half-smiling for her own camera — and she lowers the phone as she turns to Maya.</p>
+
+        <div class="cue">
+          <span class="char">Beauty Creator</span>
+          <span class="paren">sweet, mid-selfie energy, half-turning</span>
+          <span class="line">"Hey — any new campaigns for me?"</span>
+        </div>
+
+        <p class="action">Maya keeps moving forward, glances up briefly.</p>
+
+        <div class="cue">
+          <span class="char">Maya</span>
+          <span class="line">"Sure, I'll have a look."</span>
+        </div>
+
+        <p class="action">Maya pushes on. From the other side of the trail, the next creator appears — he is mid-workout: hammer-curling a pair of weights, fully focused on the rep, then breaking off to look at her.</p>
+
+        <div class="cue">
+          <span class="char">Fitness Creator</span>
+          <span class="paren">direct, mid-curl</span>
+          <span class="line">"Hey, did you forget my payment?"</span>
+        </div>
+
+        <div class="cue">
+          <span class="char">Maya</span>
+          <span class="paren">slightly more tired than before</span>
+          <span class="line">"I'll look into it."</span>
+        </div>
+
+        <p class="action">She keeps climbing. From a third spot along the trail, the next creator arrives — she barely looks up from her phone, scrolling as she walks.</p>
+
+        <div class="cue">
+          <span class="char">Fashion Creator</span>
+          <span class="paren">absent, eyes on phone</span>
+          <span class="line">"Hey, good news — I posted the video."</span>
+        </div>
+
+        <p class="action">Maya forces a strained, friendly smile and squeezes the word out — positive in tone, but visibly more drained than at the start of the sequence.</p>
+
+        <div class="cue">
+          <span class="char">Maya</span>
+          <span class="paren">strained-polite, sustained smile</span>
+          <span class="line">"Amazing."</span>
+        </div>
+
+        <p class="action">Hold on Maya. We stay with her face as the smile holds a moment too long. Then the realisation arrives — eyes shift, a tiny doubled-take, an internal beat we feel before we hear.</p>
+
+        <div class="cue internal">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(V.O., internal)</span></span>
+          <span class="paren">dawning</span>
+          <span class="line">"Wait — she didn't have a briefing yet."</span>
+        </div>
+
+        <p class="action">Maya shakes the thought off — a small <em>"hmm"</em> beat — and keeps climbing.</p>
+
+        <div class="note"><span class="tag">Tempo for Nino</span> The three creator beats must move fast. Each entrance from the side should be quick — no slow reveals. The energy is "they pop into her path one after the other", not "they wait for the camera to arrive".</div>
+
+        <div class="note"><span class="tag">For Nino</span> The landscape currently reads more "hill / clearing" than "mountain" in the generated material — please push the next pass toward visibly mountainous terrain. Each beat may sit in a slightly different micro-location along the trail (different framing, different light) — that's welcomed; it just needs to read as one continuous ascent.</div>
+
+        <div class="note"><span class="tag">For Nino</span> Maya's prop set isn't final yet: the current outputs show something closer to a duffel bag than a trekking rucksack. Next pass should land a proper hiking pack with visible carabiners / climbing hooks — serious-hiker silhouette, not weekend-bag silhouette.</div>
+
+        <div class="note"><span class="tag">Open</span> The Fitness creator's look can be re-cast if it doesn't land — open call with Nino. Optional smaller group of background creators behind the three main ones — team decision, currently not in.</div>
+      </div>
+    </div>
+
+    <!-- ═════ SEQUENCE 04 ═════ -->
+    <div class="sequence">
+      <div class="seq-header">
+        <div class="eyebrow">Sequence 04 · The Co-Worker · The Low Point</div>
+        <h3>Slip Wall<span class="v2-badge">V2 · Opening VO added</span></h3>
+        <p class="sub">Maya climbs. Daniel asks. Maya falls. Something else catches her.</p>
+      </div>
+
+      <dl class="seq-meta">
+        <dt>Mood</dt>
+        <dd>Steep wooden wall with a thick climbing rope. A classic Spartan obstacle. Maya arrives sweat-streaked and trail-dusty from the previous climb — visibly worked, not mud-caked. Daniel waits at the base in his calm co-worker mode. Maximum physical effort visible.</dd>
+        <dt>Intention</dt>
+        <dd>The co-worker / agency pain surfaces — and this is the film's low point. Daniel isn't a villain, he has questions because the system is scattered. Files in Dropbox, Drive, Notion, Slack — nothing where it should be. Both are slowed by the chaos. Here Maya breaks. And here SocialScale arrives.</dd>
+      </dl>
+
+      <div class="frames">
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 4.1 · Maya climbing the wall">
+            <img src="assets/frames/set4_1.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">4.1 · Maya climbing</div>
+        </div>
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 4.2 · Reverse — Daniel below, Maya partial">
+            <img src="assets/frames/set4_2.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">4.2 · The reverse</div>
+        </div>
+      </div>
+
+      <div class="script">
+        <p class="action">We cut from the trail to a steep wooden climbing wall. Maya runs at it without slowing down.</p>
+
+        <div class="cue">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(V.O.)</span></span>
+          <span class="paren">reflective, dry, slightly exhausted</span>
+          <span class="line">"Let's be honest, this business is just super messy."</span>
+        </div>
+
+        <p class="action">She jumps, grabs the rope, begins hauling herself up hand over hand. The wall is steep — roughly eighty degrees. The rope is thick, dirty. With every pull she works herself higher. Trail dust and dried sweat still on her clothes from the previous climb. Her feet scramble for purchase against the wood. Her arms tremble.</p>
+
+        <p class="action">Roughly halfway up, Daniel appears at the base in his dark green half-zip, an open silver laptop held in both hands. He looks up at Maya — friendly, slightly apologetic.</p>
+
+        <div class="cue">
+          <span class="char">Daniel</span>
+          <span class="paren">calling up, friendly, slightly apologetic</span>
+          <span class="line">"Hey — where did you share the content plan?"</span>
+        </div>
+
+        <div class="cue">
+          <span class="char">Maya</span>
+          <span class="paren">through her teeth, mid-pull</span>
+          <span class="line">"Dropbox."</span>
+        </div>
+
+        <p class="action">Daniel nods, types something.</p>
+
+        <div class="cue">
+          <span class="char">Daniel</span>
+          <span class="line">"And the new campaign files?"</span>
+        </div>
+
+        <p class="action">Maya pulls herself higher. Heavy breath. Before she answers, a beat of disbelief crosses her face.</p>
+
+        <div class="cue internal">
+          <span class="char">Maya <span style="font-weight:400; text-transform:none; letter-spacing:0; font-size:11px;">(Internal Thought)</span></span>
+          <span class="line">"Seriously?"</span>
+        </div>
+
+        <div class="cue">
+          <span class="char">Maya</span>
+          <span class="paren">gritted</span>
+          <span class="line">"Drive."</span>
+        </div>
+
+        <p class="action">Daniel hesitates, almost embarrassed — he can feel he's pushing.</p>
+
+        <div class="cue">
+          <span class="char">Daniel</span>
+          <span class="line">"And could you approve—"</span>
+        </div>
+
+        <p class="action">Maya slips. Fast. She drops. A single beat of "oh no" on her face. A hand grabs her wrist from off-frame. Smooth and quick, she is pulled up over the top of the wall.</p>
+
+        <p class="action">She stands now at the top, beside a calm man in a beige knit crewneck — the SocialScale Character. He holds her hand for a moment longer, then releases it gently.</p>
+
+        <div class="cue">
+          <span class="char">SocialScale Character</span>
+          <span class="paren">gentle, half-smiling, no urgency</span>
+          <span class="line">"You know — this could all be a lot easier."</span>
+        </div>
+
+        <p class="action">Maya looks at him. Confused. Intrigued. The world around her begins to drain of colour. White floods in from the edges of the frame.</p>
+      </div>
+    </div>
+
+    <!-- ═════ SEQUENCE 05 ═════ -->
+    <div class="sequence">
+      <div class="seq-header">
+        <div class="eyebrow">Sequence 05 · The Resolution · Happy End</div>
+        <h3>The White Space</h3>
+        <p class="sub">The fragmented world becomes one ordered space. The system that connects everything finally makes itself visible.</p>
+      </div>
+
+      <dl class="seq-meta">
+        <dt>Mood</dt>
+        <dd>A pure white space. Minimalist, premium, ordered. The direct opposite of everything we've just seen. Soft, warm, calm — the SocialScale brand world made literal. No floor, no walls, just light.</dd>
+        <dt>Intention</dt>
+        <dd>The resolution. Every pain point from Sequences 01–04 is dissolved here, visually and conceptually. We communicate that SocialScale isn't another tool — it's the infrastructure that connects everything, the system that sorts the fragmented mess. Out of chaos comes clarity.</dd>
+        <dt>Production</dt>
+        <dd>The white space is deliberately chosen so Peter's motion-graphics layer can sit cleanly on top. Composition plays with the space — sometimes characters on the left and graphics on the right, sometimes both pointing toward a floating element, sometimes full-frame graphics alone. The visualisations stay abstract — never literal UIs or dashboards. The combination of what's said and what's shown lets the viewer understand what social commerce is and what SocialScale solves.</dd>
+      </dl>
+
+      <div class="frames">
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 5.1 · The rescue — SocialScale pulls Maya up, just before the white space">
+            <img src="assets/frames/set5_1.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">5.1 · The Rescue</div>
+        </div>
+        <div class="frame-with-caption">
+          <div class="frame" data-placeholder="Frame 5.2 · White space with graphics">
+            <img src="assets/frames/set5_2.jpg" alt="" onerror="this.style.display='none'">
+          </div>
+          <div class="frame-caption">5.2 · The White Space</div>
+        </div>
+      </div>
+
+      <div class="script">
+        <p class="action">The transition is fast: as the SocialScale Character speaks to Maya at the top of the wall, the world around them drains of colour and the white space floods in from the edges of the frame. From this point forward, the entire sequence lives inside this white luminous SocialScale-CI world. Maya is simply clean again — the mud belongs to the world before, not to this one; no explicit "cleaning" beat is needed.</p>
+
+        <p class="action">Inside the white space, the SocialScale Character guides Maya through the system. He doesn't sell, he explains. As he speaks, abstract minimalist visualisations bloom into the space around them — floating geometric shapes, soft luminous orbs, gentle data-stream lines connecting between elements. The visualisations stay <strong>abstract</strong> throughout: they communicate the idea of <em>creators, content and commerce as one connected, intelligent system</em>, never literal user interfaces, dashboards, or screens. The viewer should leave the sequence with an emotional understanding of what SocialScale is and what it resolves — not a feature catalogue.</p>
+
+        <p class="action"><strong>The white space is a deliberate production choice.</strong> It gives Peter's motion-graphics layer a clean canvas to land on, and lets composition breathe. The framing plays with the space rather than fighting it: sometimes both characters share the frame with graphics floating beside them, sometimes one character is alone with the visualisations, sometimes the graphics fill the frame entirely with no characters in shot. This shifting composition <em>is</em> the language of the sequence.</p>
+
+        <p class="action"><strong>Core message of the resolution.</strong> SocialScale is not another tool added to the stack — it is the infrastructure that finally connects what was fragmented in Sequences 01–04. Creators × Content × Commerce, held together by smart AI doing the manual work in the background. The mood of the entire sequence: calm, clarity, ordinariness. Out of chaos: order.</p>
+
+        <div class="note"><span class="tag">Reference for Team</span> Fabian has prepared a feature run-through that the production team should review before the joint Sequence 05 working session — it is the starting point for deciding which features get visualised and how: <a href="https://screen.studio/share/huL8nPgj" target="_blank" rel="noopener">screen.studio/share/huL8nPgj</a></div>
+
+        <div class="script-subhead">Happy End — Direction</div>
+
+        <p class="action">As the explanation closes, the SocialScale Character steps out of frame. We do not leave the white space. The other characters from the earlier sequences — Alicia, the three Creators, Daniel — arrive in this same ordered world, in the resolved version of their relationship with Maya. The pain points from Sequences 02, 03 and 04 are answered here, not through explanation but through atmosphere: what was a struggle before is simply present now. The film closes on the feeling of calm, clarity, and ordinariness — Maya in the white space, finally at her own pace.</p>
+
+        <p class="action"><em>The exact beats, blocking, and choreography of these resolution moments are work-in-progress and will be developed in the joint team session.</em></p>
+
+        <div class="tagline">
+          <span class="label">End Frame · Tagline · Logo · CTA</span>
+          <div class="text">TBD — final wording, tagline, logo lock-up and call-to-action to be supplied by Fabian.</div>
+        </div>
+
+        <div class="note"><span class="tag">Work in progress · Team session pending</span> Sequence 05 sits at the concept-direction level today. The following items must be developed jointly with Peter, Nino and Fabian, using the feature run-through linked above as the starting point: <strong>(1)</strong> the concrete features being visualised and their motion-graphics treatment; <strong>(2)</strong> per-shot composition — where the characters sit in frame versus where the graphics sit; <strong>(3)</strong> the SocialScale Character's spoken dialogue inside the white space; <strong>(4)</strong> the precise micro-beats and ordering of the Happy End reunions; <strong>(5)</strong> the transition into the final tagline and logo end frame.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       05 · OPEN POINTS
+  ════════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="num">05</div>
+      <div class="title-block">
+        <div class="eyebrow">What still needs to be decided</div>
+        <h2>Open Points</h2>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Point</th>
+          <th style="text-align:right;">Owner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="num">01</td>
+          <td class="point">Maya's wardrobe direction — cream knit, jeans, sneakers, laptop sleeve, latte. To be confirmed by the team before generation.</td>
+          <td class="owner">Team</td>
+        </tr>
+        <tr>
+          <td class="num">02</td>
+          <td class="point">Sport-bridges between sequences (hurdles, long jump, swimming) — yes or no.</td>
+          <td class="owner">Team</td>
+        </tr>
+        <tr>
+          <td class="num">03</td>
+          <td class="point">Sequence 02 → 03 transition: match-cut on Maya's face, or quick sport-bridge into the trail.</td>
+          <td class="owner">Team</td>
+        </tr>
+        <tr>
+          <td class="num">04</td>
+          <td class="point">Sequence 03: optional smaller group of background creators behind the three main ones — yes or no.</td>
+          <td class="owner">Team</td>
+        </tr>
+        <tr>
+          <td class="num">05</td>
+          <td class="point"><strong>Sequence 03 — Trail visuals next pass.</strong> Push the landscape toward visibly mountainous (current pass reads more "hill / clearing"). Land a proper trekking rucksack with visible climbing props (carabiners / hooks) — current generations still show duffel-bag silhouette.</td>
+          <td class="owner">Nino</td>
+        </tr>
+        <tr>
+          <td class="num">06</td>
+          <td class="point">Sequence 03 — Fitness creator look open to re-cast if it doesn't land.</td>
+          <td class="owner">Nino</td>
+        </tr>
+        <tr>
+          <td class="num">07</td>
+          <td class="point">SocialScale Character — final approval of the mixed-race casting direction.</td>
+          <td class="owner">Fabian</td>
+        </tr>
+        <tr>
+          <td class="num">08</td>
+          <td class="point">Sequence 05 — detailed feature-visualisations, per-shot composition, the SocialScale Character's spoken dialogue, and the Happy End micro-beats. To be developed jointly using Fabian's feature run-through as the starting point.</td>
+          <td class="owner">Team Session · Peter + Nino + Fabian</td>
+        </tr>
+        <tr>
+          <td class="num">09</td>
+          <td class="point">End frame — final tagline, logo lock-up, and call-to-action wording.</td>
+          <td class="owner">Fabian</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       06 · SCRIPT ANNEX · for Nino · VO + Dialogue only, no action
+  ════════════════════════════════════════════════════════════ -->
+  <style>
+    .annex { margin-top: 80px; }
+    .annex .lead {
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 720px;
+      margin-bottom: 40px;
+    }
+    .annex .annex-set {
+      margin: 0 0 48px;
+      padding: 28px 0 0;
+      border-top: 1px solid var(--line);
+    }
+    .annex .annex-set:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .annex .annex-set-head {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .annex .annex-set-num {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      font-weight: 700;
+    }
+    .annex .annex-set-title {
+      font-size: 18px;
+      letter-spacing: 0.2px;
+      color: var(--ink);
+      font-weight: 600;
+      margin: 0;
+    }
+    .annex .annex-line {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      padding: 8px 0;
+      align-items: baseline;
+    }
+    .annex .annex-line + .annex-line {
+      border-top: 1px solid rgba(0,0,0,0.04);
+    }
+    .annex .annex-who {
+      font-size: 10.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .annex .annex-who .tag {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 9.5px;
+      letter-spacing: 1px;
+      color: var(--ink-faint);
+      font-weight: 500;
+      text-transform: none;
+      font-style: italic;
+    }
+    .annex .annex-text {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .annex .annex-line.internal .annex-text {
+      font-style: italic;
+      color: var(--ink-2);
+    }
+    .annex .annex-line.beat .annex-who { color: var(--ink-faint); }
+    .annex .annex-line.beat .annex-text {
+      color: var(--ink-faint);
+      font-size: 13.5px;
+      font-style: italic;
+    }
+    .annex .annex-tbd {
+      padding: 18px 22px;
+      background: #f3f0e8;
+      border-left: 3px solid var(--ink-faint);
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+  </style>
+
+  <div class="section annex">
+    <div class="section-header">
+      <div class="num">06</div>
+      <div class="title-block">
+        <div class="eyebrow">For Nino · Quick-read of every spoken line</div>
+        <h2>Script Annex</h2>
+      </div>
+    </div>
+
+    <p class="lead">Every voice-over and every spoken line in sequence, stripped of action and direction. Use as a clean reference for VO recording and edit timing. The mood, the staging and the visual choreography all live in the body of this document above — this is just the words.</p>
+
+    <!-- SET 1 -->
+    <div class="annex-set">
+      <div class="annex-set-head">
+        <span class="annex-set-num">Set 01</span>
+        <h3 class="annex-set-title">The Track</h3>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya <span class="tag">V.O.</span></div>
+        <div class="annex-text">"They say social commerce is how everyone sells now, but in reality it's just pure chaos."</div>
+      </div>
+    </div>
+
+    <!-- SET 2 -->
+    <div class="annex-set">
+      <div class="annex-set-head">
+        <span class="annex-set-num">Set 02</span>
+        <h3 class="annex-set-title">Tour de France</h3>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya <span class="tag">V.O.</span></div>
+        <div class="annex-text">"Posts go out. Money comes in. Connecting the two is its own full-time job."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Alicia</div>
+        <div class="annex-text">"Hey Maya — the board wants Q3 performance. What's the return looking like?"</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya</div>
+        <div class="annex-text">"Of course — let me put the numbers together."</div>
+      </div>
+      <div class="annex-line internal">
+        <div class="annex-who">Maya <span class="tag">V.O., internal</span></div>
+        <div class="annex-text">"There are no numbers."</div>
+      </div>
+    </div>
+
+    <!-- SET 3 -->
+    <div class="annex-set">
+      <div class="annex-set-head">
+        <span class="annex-set-num">Set 03</span>
+        <h3 class="annex-set-title">The Trail</h3>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya <span class="tag">V.O.</span></div>
+        <div class="annex-text">"And don't even get me started on managing all creators manually."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Beauty Creator</div>
+        <div class="annex-text">"Hey — any new campaigns for me?"</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya</div>
+        <div class="annex-text">"Sure, I'll have a look."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Fitness Creator</div>
+        <div class="annex-text">"Hey, did you forget my payment?"</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya</div>
+        <div class="annex-text">"I'll look into it."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Fashion Creator</div>
+        <div class="annex-text">"Hey, good news — I posted the video."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya</div>
+        <div class="annex-text">"Amazing."</div>
+      </div>
+      <div class="annex-line internal">
+        <div class="annex-who">Maya <span class="tag">V.O., internal</span></div>
+        <div class="annex-text">"Wait — she didn't have a briefing yet."</div>
+      </div>
+    </div>
+
+    <!-- SET 4 -->
+    <div class="annex-set">
+      <div class="annex-set-head">
+        <span class="annex-set-num">Set 04</span>
+        <h3 class="annex-set-title">Slip Wall</h3>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya <span class="tag">V.O.</span></div>
+        <div class="annex-text">"Let's be honest, this business is just super messy."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Daniel</div>
+        <div class="annex-text">"Hey — where did you share the content plan?"</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya</div>
+        <div class="annex-text">"Dropbox."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Daniel</div>
+        <div class="annex-text">"And the new campaign files?"</div>
+      </div>
+      <div class="annex-line internal">
+        <div class="annex-who">Maya <span class="tag">internal</span></div>
+        <div class="annex-text">"Seriously?"</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Maya</div>
+        <div class="annex-text">"Drive."</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">Daniel</div>
+        <div class="annex-text">"And could you approve—"</div>
+      </div>
+      <div class="annex-line beat">
+        <div class="annex-who">— beat —</div>
+        <div class="annex-text">Maya slips. SocialScale catches her wrist and pulls her up.</div>
+      </div>
+      <div class="annex-line">
+        <div class="annex-who">SocialScale</div>
+        <div class="annex-text">"You know — this could all be a lot easier."</div>
+      </div>
+    </div>
+
+    <!-- SET 5 -->
+    <div class="annex-set">
+      <div class="annex-set-head">
+        <span class="annex-set-num">Set 05</span>
+        <h3 class="annex-set-title">The White Space</h3>
+      </div>
+      <div class="annex-tbd">
+        Set 05 dialogue — the SocialScale Character's walk-through of the platform and the closing Happy-End beat — to be developed jointly with Peter and Nino using Fabian's feature run-through as the starting point. No locked lines yet.
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       COLOPHON
+  ════════════════════════════════════════════════════════════ -->
+  <div class="colophon">
+    <span>The Race · SocialScale Hero Film</span>
+    <span>ANS Syndicate · Working Treatment · V2 · 4 June 2026</span>
+  </div>
+
+</div>
+</body>
+</html>
